@@ -1,0 +1,182 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #1b0616,
+    #680b39,
+    #e91e63
+  );
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  padding: 30px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.envelope {
+  width: 140px;
+  height: 100px;
+  margin: 0 auto 35px;
+  background: #ff80ab;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 35px #ff4081;
+  animation: float 2s infinite ease-in-out;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 70px solid transparent;
+  border-right: 70px solid transparent;
+  border-top: 55px solid #f50057;
+}
+
+.letter {
+  position: absolute;
+  width: 100%;
+  top: 20px;
+  color: #880e4f;
+  font-size: 13px;
+}
+
+.letter span {
+  display: block;
+  font-size: 30px;
+}
+
+.content {
+  animation: appear 1.5s ease;
+}
+
+.small-text {
+  color: #ffc1d6;
+  letter-spacing: 2px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 38px;
+  color: #fff;
+  text-shadow: 0 0 20px #ff80ab;
+  margin-bottom: 20px;
+}
+
+.message {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #ffe4ed;
+}
+
+h2 {
+  font-size: 25px;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4081;
+  color: white;
+  box-shadow: 0 0 20px #ff4081;
+}
+
+#yesBtn:hover {
+  transform: scale(1.15);
+  background: #f50057;
+}
+
+#noBtn {
+  background: white;
+  color: #e91e63;
+}
+
+#result {
+  margin-top: 30px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: rise 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .message {
+    font-size: 15px;
+  }
+}
